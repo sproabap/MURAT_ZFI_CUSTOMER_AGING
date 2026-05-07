@@ -1,0 +1,122 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'CustomerAging_v3'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ZZ_CUSTOMERAGING_V3
+  as select from I_JournalEntryItem
+  association [1..1] to I_Customer        as _I_Customer        on _I_Customer.Customer = I_JournalEntryItem.Customer
+  association [1..1] to I_CustomerCompany as _I_CustomerCompany on _I_CustomerCompany.Customer = I_JournalEntryItem.Customer
+  association [1..1] to I_ContactPerson   as _I_ContactPerson   on _I_ContactPerson.Customer = I_JournalEntryItem.Customer
+  association [1..1] to I_JournalEntry    as _I_JournalEntry    on _I_JournalEntry.AccountingDocument = I_JournalEntryItem.AccountingDocument
+{
+    
+  key I_JournalEntryItem.SourceLedger                                                                           as SourceLedger,
+  key I_JournalEntryItem.CompanyCode                                                                            as CompanyCode,
+  key I_JournalEntryItem.FiscalYear                                                                             as FiscalYear,
+  key I_JournalEntryItem.AccountingDocument                                                                     as AccountingDocument,
+  key I_JournalEntryItem.LedgerGLLineItem                                                                       as LedgerGLLineItem,
+  key I_JournalEntryItem.Ledger                                                                                 as Ledger,
+      max( CreationDateTime )                                                                                   as CreationDateTime,
+      I_JournalEntryItem._CompanyCode.CompanyCodeName                                                           as CompanyCodeName,
+      I_JournalEntryItem.Customer                                                                               as Customer,
+      I_JournalEntryItem._Customer.CustomerName                                                                 as CustomerName,
+      I_JournalEntryItem.DocumentDate                                                                           as DocumentDate,
+      I_JournalEntryItem.NetDueDate                                                                             as NetDueDate,
+      I_JournalEntryItem.IsReversed                                                                             as IsReversed,
+      I_JournalEntryItem.DocumentItemText                                                                       as DocumentItemText,
+      I_JournalEntryItem.IsReversal                                                                             as IsReversal,
+      @Semantics.amount.currencyCode: 'TransactionCurrency'
+      I_JournalEntryItem.AmountInTransactionCurrency                                                            as AmountInTransactionCurrency,
+      I_JournalEntryItem.TransactionCurrency                                                                    as TransactionCurrency,
+      I_JournalEntryItem.AssetClass                                                                             as /SAP/1_ASSETCLASS,
+      I_JournalEntryItem.CompanyCode                                                                            as /SAP/1_COMPANYCODE,
+      I_JournalEntryItem.ControllingArea                                                                        as /SAP/1_CONTROLLINGAREA,
+      I_JournalEntryItem.CostCenter                                                                             as /SAP/1_COSTCENTER,
+      I_JournalEntryItem.DistributionChannel                                                                    as /SAP/1_DISTRIBUTIONCHANNEL,
+      I_JournalEntryItem.FinancialAccountType                                                                   as /SAP/1_FINANCIALACCOUNTTYPE,
+      I_JournalEntryItem.FunctionalArea                                                                         as /SAP/1_FUNCTIONALAREA,
+      I_JournalEntryItem.GLAccount                                                                              as /SAP/1_GLACCOUNT,
+      I_JournalEntryItem.Ledger                                                                                 as /SAP/1_LEDGER,
+      I_JournalEntryItem.OrderID                                                                                as /SAP/1_ORDERID,
+      I_JournalEntryItem.OrganizationDivision                                                                   as /SAP/1_ORGANIZATIONDIVISION,
+      I_JournalEntryItem.PostingDate                                                                            as /SAP/1_POSTINGDATE,
+      I_JournalEntryItem.ProfitCenter                                                                           as /SAP/1_PROFITCENTER,
+      I_JournalEntryItem.SalesDocument                                                                          as /SAP/1_SALESDOCUMENT,
+      I_JournalEntryItem.SalesOrganization                                                                      as /SAP/1_SALESORGANIZATION,
+      I_JournalEntryItem.Segment                                                                                as /SAP/1_SEGMENT,
+      I_JournalEntryItem.ValuationArea                                                                          as /SAP/1_VALUATIONAREA,
+      I_JournalEntryItem._AccountingDocumentType                                                                as /SAP/1__ACCOUNTINGDOCUMENTTYPE,
+      I_JournalEntryItem._CurrentCostCenter                                                                     as /SAP/1__CURRENTCOSTCENTER,
+      I_JournalEntryItem._CurrentProfitCenter                                                                   as /SAP/1__CURRENTPROFITCENTER,
+      I_JournalEntryItem._Customer                                                                              as /SAP/1__CUSTOMER,
+      I_JournalEntryItem._Order                                                                                 as /SAP/1__ORDER,
+      I_JournalEntryItem._SalesDocument                                                                         as /SAP/1__SALESDOCUMENT,
+      I_JournalEntryItem._ServiceDocument                                                                       as /SAP/1__SERVICEDOCUMENT,
+      I_JournalEntryItem._Supplier                                                                              as /SAP/1__SUPPLIER,
+      I_JournalEntryItem.AccountingDocumentType                                                                 as /SAP/1_ACCOUNTINGDOCUMENTTYPE,
+      I_JournalEntryItem.Customer                                                                               as /SAP/1_CUSTOMER,
+      I_JournalEntryItem.ServiceDocument                                                                        as /SAP/1_SERVICEDOCUMENT,
+      I_JournalEntryItem.ServiceDocumentType                                                                    as /SAP/1_SERVICEDOCUMENTTYPE,
+      I_JournalEntryItem.Supplier                                                                               as /SAP/1_SUPPLIER,
+      //_I_Customer._CustomerCompany.PaymentTerms                                                                 as PaymentTerms,
+      _I_Customer._ContactPerson.ContactPerson                                                                  as ContactPerson,
+      _I_Customer.TelephoneNumber1                                                                              as TelephoneNumber1,
+      _I_Customer.IndustryType                                                                                  as IndustryType,
+      _I_Customer._CustomerToBusinessPartner._Customer._AddressDefaultRepresentation._EmailAddress.EmailAddress as EmailAddress,
+      _I_JournalEntry.AccountingDocumentType                                                                    as AccountingDocumentType,
+      _I_JournalEntry._OperationalAcctgDocItem.PaymentTerms                                                     as PaymentTerms_1,
+      _I_JournalEntry.CreationTime                                                                              as CreationTime
+}
+where
+      I_JournalEntryItem.Ledger <> '0C'
+  and I_JournalEntryItem.Ledger <> '2L'
+
+group by
+
+
+  I_JournalEntryItem.SourceLedger,
+  I_JournalEntryItem.CompanyCode,
+  I_JournalEntryItem.FiscalYear,
+  I_JournalEntryItem.AccountingDocument,
+  I_JournalEntryItem.LedgerGLLineItem,
+  I_JournalEntryItem.Ledger,
+  I_JournalEntryItem._CompanyCode.CompanyCodeName,
+  I_JournalEntryItem.Customer,
+  I_JournalEntryItem._Customer.CustomerName,
+  I_JournalEntryItem.DocumentDate,
+  I_JournalEntryItem.NetDueDate,
+  I_JournalEntryItem.IsReversed,
+  I_JournalEntryItem.DocumentItemText,
+  I_JournalEntryItem.IsReversal,
+  I_JournalEntryItem.AmountInTransactionCurrency,
+  I_JournalEntryItem.TransactionCurrency,
+  I_JournalEntryItem.AssetClass,
+  I_JournalEntryItem.CompanyCode,
+  I_JournalEntryItem.ControllingArea,
+  I_JournalEntryItem.CostCenter,
+  I_JournalEntryItem.DistributionChannel,
+  I_JournalEntryItem.FinancialAccountType,
+  I_JournalEntryItem.FunctionalArea,
+  I_JournalEntryItem.GLAccount,
+  I_JournalEntryItem.Ledger,
+  I_JournalEntryItem.OrderID,
+  I_JournalEntryItem.OrganizationDivision,
+  I_JournalEntryItem.PostingDate,
+  I_JournalEntryItem.ProfitCenter,
+  I_JournalEntryItem.SalesDocument,
+  I_JournalEntryItem.SalesOrganization,
+  I_JournalEntryItem.Segment,
+  I_JournalEntryItem.ValuationArea,
+  I_JournalEntryItem.AccountingDocumentType,
+  I_JournalEntryItem.Customer,
+  I_JournalEntryItem.ServiceDocument,
+  I_JournalEntryItem.ServiceDocumentType,
+  I_JournalEntryItem.Supplier,
+  //_I_Customer._CustomerCompany.PaymentTerms,
+  _I_Customer._ContactPerson.ContactPerson,
+  _I_Customer.TelephoneNumber1,
+  _I_Customer.IndustryType,
+  _I_Customer._CustomerToBusinessPartner._Customer._AddressDefaultRepresentation._EmailAddress.EmailAddress,
+  _I_JournalEntry.AccountingDocumentType,
+  _I_JournalEntry._OperationalAcctgDocItem.PaymentTerms,
+  _I_JournalEntry.CreationTime
